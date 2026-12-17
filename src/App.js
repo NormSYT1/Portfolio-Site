@@ -75,7 +75,6 @@ function AppContent() {
       <header className="hero">
         <div className="hero-content">
           <div className="hero-emoji" aria-hidden="true">🚀</div>
-          <p className="hero-greeting">{t.heroGreeting}</p>
           <h2 className="hero-title">{t.heroTitle}</h2>
           <p className="hero-typed">
             <Typewriter words={t.heroWords} />
