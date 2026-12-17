@@ -56,6 +56,10 @@ function App() {
               ))}
             </div>
 
+            <p className="group-intro">
+              {groups.find((g) => g.id === activeGroup).intro}
+            </p>
+
             <div className="project-grid">
               {filteredProjects.length > 0 ? (
                 filteredProjects.map((project) => (

@@ -187,6 +187,12 @@ button:focus-visible {
   color: var(--text-white);
 }
 
+.group-intro {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2.5rem;
+}
+
 /* Project Grid */
 .project-grid {
   display: grid;
@@ -209,7 +215,6 @@ button:focus-visible {
   border-radius: 0.75rem;
   overflow: hidden;
   transition: all 0.3s ease;
-  min-height: 500px;
   display: flex;
   flex-direction: column;
 }
@@ -280,9 +285,9 @@ button:focus-visible {
 .project-description {
   font-size: 1rem;
   color: var(--text-secondary);
-  margin: 1rem 0;
+  margin: 0.5rem 0 1rem;
   text-align: left;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 /* Technologies */
@@ -295,9 +300,9 @@ button:focus-visible {
 }
 
 .tech-tag {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   background-color: var(--tag-bg);
-  color: var(--text-secondary);
+  color: var(--text-white);
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
 }
@@ -305,16 +310,21 @@ button:focus-visible {
 /* Project Link */
 .project-link {
   display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--accent-blue);
+  border-radius: 0.5rem;
   color: var(--accent-blue);
   text-decoration: none;
   font-size: 1rem;
   font-weight: 500;
   margin-top: auto;
-  transition: color 0.3s ease;
+  align-self: flex-start;
+  transition: all 0.3s ease;
 }
 
 .project-link:hover {
-  color: var(--accent-blue-light);
+  color: var(--text-white);
+  background-color: var(--accent-blue-dark);
 }
 
 /* Empty State */
