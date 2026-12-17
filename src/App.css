@@ -23,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
 * {
@@ -108,7 +109,7 @@ button:focus-visible {
 
 /* Hero Section */
 .hero {
-  padding: 4rem 2rem 2rem;
+  padding: 7rem 2rem 2rem;
   text-align: center;
 }
 
@@ -183,36 +184,6 @@ button:focus-visible {
 
 .section-btn.active {
   background: linear-gradient(to right, var(--accent-purple), var(--accent-purple-dark));
-  color: var(--text-white);
-}
-
-/* Category Filters */
-.category-filters {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-}
-
-.category-btn {
-  padding: 0.5rem 1.5rem;
-  background-color: var(--border-color-strong);
-  color: var(--text-secondary);
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.category-btn:hover {
-  background-color: var(--border-hover);
-}
-
-.category-btn.active {
-  background-color: var(--accent-blue-dark);
   color: var(--text-white);
 }
 
@@ -316,6 +287,7 @@ button:focus-visible {
 
 /* Technologies */
 .technologies {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -335,7 +307,7 @@ button:focus-visible {
   display: inline-block;
   color: var(--accent-blue);
   text-decoration: none;
-  font-size: 1.rem;
+  font-size: 1rem;
   font-weight: 500;
   margin-top: auto;
   transition: color 0.3s ease;
@@ -373,10 +345,6 @@ button:focus-visible {
     font-size: 1rem;
   }
 
-  .hero-emoji {
-    font-size: 3rem;
-  }
-
   .navbar-container {
     padding: 1rem;
   }
@@ -400,15 +368,6 @@ button:focus-visible {
   .section-btn {
     padding: 0.6rem 1.5rem;
     font-size: 0.9rem;
-  }
-
-  .category-filters {
-    gap: 0.5rem;
-  }
-
-  .category-btn {
-    padding: 0.4rem 1rem;
-    font-size: 0.85rem;
   }
 
   .hero {

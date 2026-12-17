@@ -1,14 +1,33 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
 
 test('renders portfolio title', () => {
   render(<App />);
-  const titleElement = screen.getByText(/Personal Portfolio/i);
-  expect(titleElement).toBeInTheDocument();
+  expect(screen.getByText(/Personal Portfolio/i)).toBeInTheDocument();
 });
 
-test('renders projects section', () => {
+test('shows Steam project by default', () => {
   render(<App />);
-  const projectsTitle = screen.getAllByText(/Projeler/i);
-  expect(projectsTitle.length).toBeGreaterThan(0);
+  expect(screen.getByText('The Ice Is Watching')).toBeInTheDocument();
+  expect(screen.queryByText('Helix Jump')).not.toBeInTheDocument();
+});
+
+test.each([
+  ['Basic / Itch.io Projeler', 'Helix Jump'],
+  ['Genel / Yazılım Projeler', 'Food Site'],
+  ['Unity Asset Store', 'Water Surface'],
+])('group "%s" lists %s', (label, title) => {
+  render(<App />);
+  userEvent.click(screen.getByRole('button', { name: new RegExp(label) }));
+  expect(screen.getByText(title)).toBeInTheDocument();
+  expect(screen.queryByText('The Ice Is Watching')).not.toBeInTheDocument();
+});
+
+test('renders contact links', () => {
+  render(<App />);
+  expect(screen.getByText('github.com/normsyt1')).toHaveAttribute(
+    'href',
+    'https://github.com/normsyt1'
+  );
 });
