@@ -79,7 +79,7 @@ export const projects = [
     image: image('The_Ice_Is_Watching'),
     group: 'steam',
     description:
-      'Karlı bir ormanda geçen hayatta kalma macerası. Genç bir kız, gizemli bir yaratıktan kaçarken kayıp sevgilisini aramaya çalışır. Steam üzerinde yayında.',
+      'Karlı bir gecede eski sevgilisinden gelen mesajla evinden dışarı çıkan genç bir kızın hikâyesi. Bıraktığı ipuçlarını takip ederken beklenmedik yaratıklarla ve saplantılı bir katille başa çıkmaya çalıştığın bir korku oyunu. Steam üzerinde yayında.',
     technologies: ['Unity', 'C#'],
     link: 'https://store.steampowered.com/app/4367760/The_Ice_is_Watching',
     year: 2026,
