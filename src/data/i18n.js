@@ -21,7 +21,7 @@ export const translations = {
       steam: { label: '🚂 Steam Projeleri', intro: 'Steam üzerinde yayınlanan ekip projeleri.' },
       itch: {
         label: '🎮 Basic / Itch.io Projeler',
-        intro: 'itch.io üzerinde oynayabileceğin kişisel ve ekip oyunları.',
+        intro: 'itch.io üzerinde oynayabileceğin kişisel veya ekip olarak geliştirdiğimiz oyunlar.',
       },
       general: {
         label: '💻 Genel / Yazılım Projeler',
@@ -61,7 +61,7 @@ export const translations = {
       steam: { label: '🚂 Steam Projects', intro: 'Team projects published on Steam.' },
       itch: {
         label: '🎮 Basic / Itch.io Projects',
-        intro: 'Personal and team games you can play on itch.io.',
+        intro: 'Games you can play on itch.io, developed solo or as a team.',
       },
       general: {
         label: '💻 General / Software Projects',
