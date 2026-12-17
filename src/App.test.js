@@ -2,9 +2,18 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
+beforeEach(() => localStorage.clear());
+
 test('renders portfolio title', () => {
   render(<App />);
-  expect(screen.getByText(/Personal Portfolio/i)).toBeInTheDocument();
+  expect(screen.getByText(/Kişisel Portfolyo/i)).toBeInTheDocument();
+});
+
+test('switches language to English', () => {
+  render(<App />);
+  userEvent.click(screen.getByRole('button', { name: 'EN' }));
+  expect(screen.getByText('Contact', { selector: 'h2' })).toBeInTheDocument();
+  expect(screen.getByText('Game & Software Developer')).toBeInTheDocument();
 });
 
 test('shows Steam project by default', () => {

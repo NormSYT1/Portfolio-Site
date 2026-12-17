@@ -4,8 +4,10 @@ import './Contact.css';
 import { projects, groups } from './data/projects';
 import ProjectCard from './components/ProjectCard';
 import Contact from './components/Contact';
+import { LanguageProvider, useLanguage } from './LanguageContext';
 
-function App() {
+function AppContent() {
+  const { lang, setLang, t } = useLanguage();
   const [activeGroup, setActiveGroup] = useState('steam');
 
   const filteredProjects = useMemo(
@@ -20,10 +22,23 @@ function App() {
     <div className="App">
       <nav className="navbar">
         <div className="navbar-container">
-          <h1 className="navbar-title">Personal Portfolio</h1>
+          <h1 className="navbar-title">{t.navTitle}</h1>
           <div className="navbar-links">
-            <a href="#projects">Projeler</a>
-            <a href="#contact">İletişim</a>
+            <a href="#projects">{t.navProjects}</a>
+            <a href="#contact">{t.navContact}</a>
+            <div className="lang-switch" role="group" aria-label={t.langAria}>
+              {['tr', 'en'].map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`lang-btn ${lang === l ? 'active' : ''}`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </nav>
@@ -31,19 +46,17 @@ function App() {
       <header className="hero">
         <div className="hero-content">
           <div className="hero-emoji" aria-hidden="true">🚀</div>
-          <h2 className="hero-title">Oyun &amp; Yazılım Geliştirici</h2>
-          <p className="hero-description">
-            Unity, ASP.NET Core/MVC, React ile oyunlar ve uygulamalar oluşturuyorum.
-          </p>
+          <h2 className="hero-title">{t.heroTitle}</h2>
+          <p className="hero-description">{t.heroDescription}</p>
         </div>
       </header>
 
       <main>
         <section id="projects" className="projects-section">
           <div className="projects-container">
-            <h2 className="section-title">Projeler</h2>
+            <h2 className="section-title">{t.projectsTitle}</h2>
 
-            <div className="section-buttons" role="group" aria-label="Proje grupları">
+            <div className="section-buttons" role="group" aria-label={t.groupsAria}>
               {groups.map((g) => (
                 <button
                   key={g.id}
@@ -51,14 +64,12 @@ function App() {
                   aria-pressed={activeGroup === g.id}
                   className={`section-btn ${activeGroup === g.id ? 'active' : ''}`}
                 >
-                  {g.label}
+                  {t.groups[g.id].label}
                 </button>
               ))}
             </div>
 
-            <p className="group-intro">
-              {groups.find((g) => g.id === activeGroup).intro}
-            </p>
+            <p className="group-intro">{t.groups[activeGroup].intro}</p>
 
             <div className="project-grid">
               {filteredProjects.length > 0 ? (
@@ -67,7 +78,7 @@ function App() {
                 ))
               ) : (
                 <div className="empty-state">
-                  <p>Bu kategoride proje bulunmuyor.</p>
+                  <p>{t.emptyGroup}</p>
                 </div>
               )}
             </div>
@@ -78,9 +89,17 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>JS/REACT kullanılarak yapılmıştır</p>
+        <p>{t.footer}</p>
       </footer>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }
 

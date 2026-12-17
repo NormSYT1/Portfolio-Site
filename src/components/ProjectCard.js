@@ -1,6 +1,18 @@
 import React from 'react';
+import { useLanguage } from '../LanguageContext';
+import { projectDescriptionsEn } from '../data/i18n';
 
 function ProjectCard({ project }) {
+  const { lang, t } = useLanguage();
+  const description =
+    lang === 'en'
+      ? projectDescriptionsEn[project.id] || project.description
+      : project.description;
+  const role = project.role
+    .split(', ')
+    .map((r) => t.roles[r] || r)
+    .join(', ');
+
   return (
     <article className="project-card">
       <div className="project-image">
@@ -17,12 +29,12 @@ function ProjectCard({ project }) {
         <div className="project-header">
           <div>
             <h3 className="project-title">{project.title}</h3>
-            <p className="project-role">{project.role}</p>
+            <p className="project-role">{role}</p>
           </div>
           <span className="project-year">{project.year}</span>
         </div>
 
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{description}</p>
 
         <ul className="technologies">
           {project.technologies.map((tech) => (
@@ -38,7 +50,7 @@ function ProjectCard({ project }) {
           rel="noopener noreferrer"
           className="project-link"
         >
-          Projeye git →
+          {t.projectLink}
         </a>
       </div>
     </article>
