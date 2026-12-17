@@ -10,6 +10,11 @@ export const translations = {
     heroTitle: 'Oyun & Yazılım Geliştirici',
     heroDescription:
       'Unity, ASP.NET Core/MVC, React ile oyunlar ve uygulamalar oluşturuyorum.',
+    heroGreeting: 'Merhaba, ben Seyit 👋',
+    heroWords: ['Unity Oyunları', 'Web Uygulamaları', 'ASP.NET & React', 'Steam Projeleri'],
+    heroCtaProjects: 'Projelerimi Gör',
+    heroCtaContact: 'İletişime Geç',
+    topLabel: 'Yukarı çık',
     projectsTitle: 'Projeler',
     groupsAria: 'Proje grupları',
     emptyGroup: 'Bu kategoride proje bulunmuyor.',
@@ -50,6 +55,11 @@ export const translations = {
     heroTitle: 'Game & Software Developer',
     heroDescription:
       'I build games and applications with Unity, ASP.NET Core/MVC and React.',
+    heroGreeting: "Hi, I'm Seyit 👋",
+    heroWords: ['Unity Games', 'Web Applications', 'ASP.NET & React', 'Steam Projects'],
+    heroCtaProjects: 'View My Projects',
+    heroCtaContact: 'Get in Touch',
+    topLabel: 'Back to top',
     projectsTitle: 'Projects',
     groupsAria: 'Project groups',
     emptyGroup: 'There are no projects in this category.',

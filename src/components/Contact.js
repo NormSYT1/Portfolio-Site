@@ -1,5 +1,6 @@
 import React from 'react';
 import { contacts } from '../data/contacts';
+import Reveal from './Reveal';
 import { useLanguage } from '../LanguageContext';
 
 function Contact() {
@@ -7,11 +8,11 @@ function Contact() {
   return (
     <section id="contact" className="contact-section">
       <div className="contact-container">
-        <h2 className="section-title">{t.contactTitle}</h2>
+        <Reveal><h2 className="section-title">{t.contactTitle}</h2></Reveal>
         <div className="contact-content">
           <div className="contact-info">
-            {contacts.map((c) => (
-              <div key={c.label} className="contact-item">
+            {contacts.map((c, i) => (
+              <Reveal key={c.label} delay={i * 120} className="contact-item">
                 <span className="contact-icon" aria-hidden="true">
                   {c.icon}
                 </span>
@@ -27,7 +28,7 @@ function Contact() {
                     {c.text}
                   </a>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

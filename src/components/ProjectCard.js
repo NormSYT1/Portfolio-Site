@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useLanguage } from '../LanguageContext';
 import { projectDescriptionsEn } from '../data/i18n';
 
@@ -13,8 +13,31 @@ function ProjectCard({ project }) {
     .map((r) => t.roles[r] || r)
     .join(', ');
 
+  const ref = useRef(null);
+  const onMove = (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${x * 100}%`);
+    el.style.setProperty('--my', `${y * 100}%`);
+    el.style.setProperty('--rx', `${(0.5 - y) * 8}deg`);
+    el.style.setProperty('--ry', `${(x - 0.5) * 8}deg`);
+  };
+  const onLeave = () => {
+    const el = ref.current;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+
   return (
-    <article className="project-card">
+    <article
+      className="project-card"
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
       <div className="project-image">
         <img
           src={project.image}
